@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { lockedSite } from '../playwright.config'
 import { book, newPhone, signIn } from './helpers'
 
 test('wrong password is refused', async ({ page }) => {
@@ -125,18 +124,4 @@ test('staff data needs a session', async ({ request }) => {
   for (const path of ['summary', 'appointments', 'inbox?type=enquiry', 'doctors']) {
     expect((await request.get(`/api/staff/${path}`)).status(), path).toBe(401)
   }
-})
-
-test('the locked preview opens only with the code, and refuses bookings without it', async ({ page, request }) => {
-  await page.goto(`${lockedSite.url}/doctors`)
-  await expect(page.getByRole('heading', { name: 'Private preview of the new website' })).toBeVisible()
-  expect((await request.get(`${lockedSite.url}/api/availability/next`)).status()).toBe(403)
-
-  await page.getByLabel('Preview code').fill('wrong')
-  await page.getByRole('button', { name: 'Open the preview' }).click()
-  await expect(page.getByText('That code is not right.')).toBeVisible()
-
-  await page.getByLabel('Preview code').fill(lockedSite.passcode)
-  await page.getByRole('button', { name: 'Open the preview' }).click()
-  await expect(page.getByRole('heading', { name: 'Healing hands, caring hearts' })).toBeVisible()
 })

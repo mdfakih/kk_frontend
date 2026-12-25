@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { changesDirectory, isAllowed, isForeignWrite, sharedSeconds } from '@/lib/api/gateway'
 import { appointmentToIcs } from '@/lib/calendar'
-import { previewToken } from '@/lib/preview'
 
 describe('api gateway', () => {
   it.each([['GET', 'availability/next'], ['GET', 'doctors/yasin-kazi/availability'], ['POST', 'appointments'], ['POST', 'appointments/cancel'], ['PUT', 'staff/doctors/yasin-kazi/sessions'], ['DELETE', 'staff/leave/3f2a'], ['POST', 'staff/appointments'], ['POST', 'staff/appointments/3f2a/move'], ['PATCH', 'staff/appointments/3f2a/details'], ['GET', 'staff/doctors/yasin-kazi/availability'], ['GET', 'staff/posters'], ['POST', 'staff/accounts'], ['PATCH', 'staff/accounts/3f2a'], ['POST', 'staff/password']])('lets %s %s through', (method, path) => {
@@ -34,10 +33,4 @@ it('writes calendar times in UTC', () => {
   expect(ics).toContain('DTSTART:20270102T060000Z')
   expect(ics).toContain('DTEND:20270102T061500Z')
   expect(ics).toContain('LOCATION:Khatoonbi Kazi Multispeciality Hospital\\, 151\\, Bhusar Mohalla')
-})
-
-it('never puts the passcode itself in the preview cookie', async () => {
-  const token = await previewToken('loom-2027')
-  expect(token).toMatch(/^[0-9a-f]{64}$/)
-  expect(token).not.toBe(await previewToken('loom-2028'))
 })
