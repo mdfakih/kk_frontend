@@ -2,10 +2,13 @@ import { revalidateTag } from 'next/cache'
 import type { NextRequest } from 'next/server'
 import { DIRECTORY_TAG } from '@/lib/api/directory'
 import { changesDirectory, isAllowed, isForeignWrite, sharedSeconds } from '@/lib/api/gateway'
+import { GATEWAY_WAIT_MS } from '@/lib/api/waiting'
 
 const STAFF_COOKIE = 'kk_staff'
 const MAX_BODY_BYTES = 32 * 1024
-const TIMEOUT_MS = 18_000
+
+/** Seconds the host lets this run. Must stay above GATEWAY_WAIT_MS. */
+export const maxDuration = 90
 
 function failure(status: number, code: string, message: string) {
   return Response.json({ success: false, data: null, error: { code, message } }, { status })
@@ -51,8 +54,13 @@ async function forward(request: NextRequest, { params }: RouteContext<'/api/[...
       headers,
       body: body || undefined,
       redirect: 'error',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(GATEWAY_WAIT_MS),
     })
+    // The backend only speaks JSON. Anything else is the host's own page, shown while the backend starts.
+    if (!upstream.headers.get('content-type')?.startsWith('application/json')) {
+      console.error('Backend answered without JSON', { method, path, status: upstream.status })
+      return failure(502, 'NETWORK', 'The booking system is not answering.')
+    }
     if (upstream.ok && changesDirectory(method, path)) revalidateTag(DIRECTORY_TAG, { expire: 0 })
 
     const answer = new Headers({ 'content-type': 'application/json', 'cache-control': 'no-store' })
@@ -61,6 +69,7 @@ async function forward(request: NextRequest, { params }: RouteContext<'/api/[...
     for (const cookie of upstream.headers.getSetCookie()) answer.append('set-cookie', cookie)
     return new Response(await upstream.text(), { status: upstream.status, headers: answer })
   } catch (error) {
+    // The name only: a message can contain the address, and with it what staff searched for.
     console.error('Backend request failed', { method, path, reason: (error as Error).name })
     return failure(502, 'NETWORK', 'The booking system is not answering.')
   }

@@ -1,6 +1,5 @@
 import type { Envelope, FieldCode, Meta } from './types'
-
-const TIMEOUT_MS = 20_000 // a sleeping free-tier database can take several seconds to wake
+import { BROWSER_WAIT_MS } from './waiting'
 
 export class ApiError extends Error {
   constructor(
@@ -27,7 +26,7 @@ export async function callApi<T>(path: string, options: Options = {}): Promise<{
         ...(staff ? { 'x-requested-with': 'kk-staff' } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(BROWSER_WAIT_MS),
       cache: 'no-store',
     })
   } catch {
