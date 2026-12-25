@@ -10,8 +10,9 @@ export const staff = { email: 'desk@example.test', password: 'end-to-end-passwor
 export const lockedSite = { url: `http://localhost:${LOCKED_SITE}`, passcode: 'loom-tests-only-2027' }
 
 /** The API's repository, cloned next to this one. */
-const backend = ['../backend', '../kk_backend'].find((folder) => existsSync(folder))
-if (!backend) throw new Error('The browser tests need the API: clone kk_backend next to this folder and run npm install there.')
+const found = ['../backend', '../kk_backend'].find((folder) => existsSync(folder))
+if (!found) throw new Error('The browser tests need the API: clone kk_backend next to this folder and run npm install there.')
+export const backend = found
 
 const site = { BACKEND_URL: `http://localhost:${API}`, PROXY_SECRET: secret }
 

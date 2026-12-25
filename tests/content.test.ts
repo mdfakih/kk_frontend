@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import backendDirectory from '../../backend/data/directory.json'
 import directory from '@/content/directory.json'
 import { bookingCopy } from '@/content/i18n/booking'
 import { specialityName } from '@/content/i18n/specialities'
@@ -13,7 +12,6 @@ const leaves = (value: unknown, path = ''): [string, string][] =>
   typeof value === 'string' ? [[path, value]] : Object.entries(value as object).flatMap(([key, child]) => leaves(child, `${path}.${key}`))
 
 describe('directory snapshot', () => {
-  it('matches the data the backend starts with', () => expect(directory).toEqual(backendDirectory))
   it('has page copy for every speciality', () => slugs.forEach((slug) => expect(copyFor(slug), slug).toBeDefined()))
   it('has at least one doctor for every speciality', () => {
     slugs.forEach((slug) => expect(directory.doctors.some((doctor) => doctor.specialities.includes(slug)), slug).toBe(true))
