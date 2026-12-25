@@ -1,0 +1,739 @@
+{
+  "specialities": [
+    {
+      "slug": "critical-care",
+      "name": "Critical care and medicine"
+    },
+    {
+      "slug": "general-surgery",
+      "name": "General and laparoscopic surgery"
+    },
+    {
+      "slug": "orthopaedics",
+      "name": "Orthopaedics and trauma"
+    },
+    {
+      "slug": "cardiology",
+      "name": "Cardiology"
+    },
+    {
+      "slug": "neurology",
+      "name": "Neurology"
+    },
+    {
+      "slug": "neurosurgery",
+      "name": "Brain and spine surgery"
+    },
+    {
+      "slug": "nephrology",
+      "name": "Kidney care"
+    },
+    {
+      "slug": "oncosurgery",
+      "name": "Cancer surgery"
+    },
+    {
+      "slug": "ent",
+      "name": "Ear, nose and throat"
+    },
+    {
+      "slug": "vascular-surgery",
+      "name": "Vascular surgery"
+    },
+    {
+      "slug": "plastic-surgery",
+      "name": "Plastic and reconstructive surgery"
+    },
+    {
+      "slug": "dermatology",
+      "name": "Skin and hair"
+    },
+    {
+      "slug": "psychiatry",
+      "name": "Mental health"
+    },
+    {
+      "slug": "dental",
+      "name": "Dental clinic"
+    }
+  ],
+  "doctors": [
+    {
+      "slug": "yasin-kazi",
+      "name": "Dr. Yasin R. Kazi",
+      "qualifications": [
+        "M.S. (General Surgery)"
+      ],
+      "title": "Consultant General, Gastro, Laparoscopic and Diabetic Surgeon",
+      "specialities": [
+        "general-surgery"
+      ],
+      "focus": [
+        "General surgery",
+        "Gastro surgery",
+        "Laparoscopic surgery",
+        "Diabetic surgery"
+      ],
+      "background": [],
+      "role": "Director",
+      "photo": "/people/dr-yasin-kazi.webp",
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 1,
+          "start": "11:30",
+          "end": "14:00"
+        },
+        {
+          "weekday": 1,
+          "start": "18:30",
+          "end": "22:00"
+        },
+        {
+          "weekday": 2,
+          "start": "11:30",
+          "end": "14:00"
+        },
+        {
+          "weekday": 2,
+          "start": "18:30",
+          "end": "22:00"
+        },
+        {
+          "weekday": 3,
+          "start": "11:30",
+          "end": "14:00"
+        },
+        {
+          "weekday": 3,
+          "start": "18:30",
+          "end": "22:00"
+        },
+        {
+          "weekday": 4,
+          "start": "11:30",
+          "end": "14:00"
+        },
+        {
+          "weekday": 4,
+          "start": "18:30",
+          "end": "22:00"
+        },
+        {
+          "weekday": 5,
+          "start": "11:30",
+          "end": "14:00"
+        },
+        {
+          "weekday": 5,
+          "start": "18:30",
+          "end": "22:00"
+        },
+        {
+          "weekday": 6,
+          "start": "11:30",
+          "end": "14:00"
+        },
+        {
+          "weekday": 6,
+          "start": "18:30",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "slug": "khalid-ansari",
+      "name": "Dr. Khalid Ansari",
+      "qualifications": [
+        "M.D. (Medicine)",
+        "DNB Critical Care Medicine"
+      ],
+      "title": "Consultant Physician and Critical Care Specialist",
+      "specialities": [
+        "critical-care"
+      ],
+      "focus": [
+        "Critical care",
+        "General medicine"
+      ],
+      "background": [
+        "DNB Critical Care Medicine, Jaslok Hospital, Mumbai",
+        "Indo Australian Critical Care"
+      ],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 1,
+          "start": "21:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 3,
+          "start": "21:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 4,
+          "start": "21:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 5,
+          "start": "21:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 6,
+          "start": "21:00",
+          "end": "23:00"
+        }
+      ]
+    },
+    {
+      "slug": "shakeel-kazi",
+      "name": "Dr. Shakeel A. Kazi",
+      "qualifications": [
+        "M.B.B.S.",
+        "D.Ortho"
+      ],
+      "title": "Trauma and Orthopaedic Surgeon",
+      "specialities": [
+        "orthopaedics"
+      ],
+      "focus": [
+        "Trauma",
+        "Orthopaedic surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 1,
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "weekday": 1,
+          "start": "22:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 2,
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "weekday": 2,
+          "start": "22:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 3,
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "weekday": 3,
+          "start": "22:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 4,
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "weekday": 4,
+          "start": "22:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 5,
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "weekday": 5,
+          "start": "22:00",
+          "end": "23:00"
+        },
+        {
+          "weekday": 6,
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "weekday": 6,
+          "start": "22:00",
+          "end": "23:00"
+        }
+      ]
+    },
+    {
+      "slug": "shailendra-patil",
+      "name": "Dr. Shailendra Patil",
+      "qualifications": [
+        "DNB (Ortho)",
+        "M.N.A.M.S."
+      ],
+      "title": "Joint Replacement and Arthroscopy Surgeon",
+      "specialities": [
+        "orthopaedics"
+      ],
+      "focus": [
+        "Minimally invasive total knee and hip replacement",
+        "Sports medicine and surgery",
+        "Arthroscopic surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "15:00"
+        }
+      ]
+    },
+    {
+      "slug": "mayur-jain",
+      "name": "Dr. Mayur Jain",
+      "qualifications": [
+        "M.B.B.S.",
+        "M.D. (Medicine)",
+        "D.M. (Cardiology)"
+      ],
+      "title": "Consultant Interventional Cardiologist",
+      "specialities": [
+        "cardiology"
+      ],
+      "focus": [
+        "Interventional cardiology"
+      ],
+      "background": [
+        "Former Assistant Professor, J.J. Hospital"
+      ],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    },
+    {
+      "slug": "deepak-aiwale",
+      "name": "Dr. Deepak Aiwale",
+      "qualifications": [
+        "M.D. (Medicine)",
+        "D.M. (Neurology)"
+      ],
+      "title": "Consultant Neurologist",
+      "specialities": [
+        "neurology"
+      ],
+      "focus": [
+        "Neurology"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "11:00"
+        }
+      ]
+    },
+    {
+      "slug": "hrushikesh-kharosekar",
+      "name": "Dr. Hrushikesh U. Kharosekar",
+      "qualifications": [
+        "M.S.",
+        "M.Ch. (Neurosurgery)"
+      ],
+      "title": "Brain and Spine Surgeon",
+      "specialities": [
+        "neurosurgery"
+      ],
+      "focus": [
+        "Brain surgery",
+        "Spine surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 6,
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    },
+    {
+      "slug": "pooja-binnani",
+      "name": "Dr. Pooja Binnani",
+      "qualifications": [
+        "M.B.B.S.",
+        "DNB (Medicine)",
+        "DNB (Nephrology)"
+      ],
+      "title": "Consulting Nephrologist and Transplant Physician",
+      "specialities": [
+        "nephrology"
+      ],
+      "focus": [
+        "Nephrology",
+        "Transplant medicine"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 3,
+          "start": "11:00",
+          "end": "13:00"
+        }
+      ]
+    },
+    {
+      "slug": "majid-momin",
+      "name": "Dr. Md. Majid M.A. Momin",
+      "qualifications": [
+        "M.B.B.S.",
+        "FCPS",
+        "DNB (Medicine)",
+        "DNB (Nephrology)"
+      ],
+      "title": "Consulting Nephrologist",
+      "specialities": [
+        "nephrology"
+      ],
+      "focus": [
+        "Nephrology"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "17:00"
+        }
+      ]
+    },
+    {
+      "slug": "sundaram-pillai",
+      "name": "Dr. Sundaram K. Pillai",
+      "qualifications": [
+        "M.B.B.S.",
+        "M.S.",
+        "M.Ch. (Oncosurgery)"
+      ],
+      "title": "Consultant Cancer Surgeon",
+      "specialities": [
+        "oncosurgery"
+      ],
+      "focus": [
+        "Cancer surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 1,
+          "start": "14:00",
+          "end": "15:00"
+        },
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "15:00"
+        }
+      ]
+    },
+    {
+      "slug": "lokesh-bhama",
+      "name": "Dr. Lokesh Bhama",
+      "qualifications": [
+        "M.B.B.S.",
+        "DLO",
+        "M.S. (ENT)"
+      ],
+      "title": "Laser and Endoscopic ENT Surgeon",
+      "specialities": [
+        "ent"
+      ],
+      "focus": [
+        "Laser ENT surgery",
+        "Endoscopic ENT surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    },
+    {
+      "slug": "ritesh-gaikwad",
+      "name": "Dr. Ritesh Gaikwad",
+      "qualifications": [
+        "DNB (Vascular Surgery)",
+        "DNB (General Surgery)"
+      ],
+      "title": "Vascular and Endovascular Surgeon",
+      "specialities": [
+        "vascular-surgery"
+      ],
+      "focus": [
+        "Varicose veins",
+        "Diabetic foot",
+        "Endovascular surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "call",
+      "sessions": []
+    },
+    {
+      "slug": "amit-bhalotia",
+      "name": "Dr. Amit Bhalotia",
+      "qualifications": [
+        "DNB (Surgery)",
+        "M.Ch. (Plastic Surgery)"
+      ],
+      "title": "Consultant Plastic, Cosmetic and Reconstructive Surgeon",
+      "specialities": [
+        "plastic-surgery"
+      ],
+      "focus": [
+        "Reconstructive surgery",
+        "Rhinoplasty",
+        "Face and neck lift",
+        "Eyelid surgery",
+        "Arm and thigh lift",
+        "Breast surgery"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 6,
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    },
+    {
+      "slug": "mohammed-ismail-muqri",
+      "name": "Dr. Mohammed Ismail Muqri",
+      "qualifications": [
+        "M.B.B.S.",
+        "DDV"
+      ],
+      "title": "Consultant, Skin and Hair",
+      "specialities": [
+        "dermatology"
+      ],
+      "focus": [
+        "Skin",
+        "Hair",
+        "Cosmetology"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 2,
+          "start": "11:00",
+          "end": "12:00"
+        },
+        {
+          "weekday": 4,
+          "start": "11:00",
+          "end": "12:00"
+        },
+        {
+          "weekday": 6,
+          "start": "11:00",
+          "end": "12:00"
+        }
+      ]
+    },
+    {
+      "slug": "satish-nagargoje",
+      "name": "Dr. Satish S. Nagargoje",
+      "qualifications": [
+        "M.B.B.S.",
+        "DPM",
+        "MIPS"
+      ],
+      "title": "Consulting Psychiatrist",
+      "specialities": [
+        "psychiatry"
+      ],
+      "focus": [
+        "Depression",
+        "Anxiety and stress management",
+        "Schizophrenia",
+        "De-addiction counselling",
+        "Anger management",
+        "Suicidal behaviour",
+        "Marital counselling",
+        "Career counselling",
+        "Sexual health"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 2,
+          "start": "09:30",
+          "end": "11:00"
+        },
+        {
+          "weekday": 4,
+          "start": "09:30",
+          "end": "11:00"
+        }
+      ]
+    },
+    {
+      "slug": "zehra-kazi",
+      "name": "Dr. Zehra Y. Kazi",
+      "qualifications": [
+        "B.D.S."
+      ],
+      "title": "Dental Surgeon",
+      "specialities": [
+        "dental"
+      ],
+      "focus": [
+        "Dentistry"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 1,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 2,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 3,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 4,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 5,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 6,
+          "start": "15:00",
+          "end": "21:00"
+        }
+      ]
+    },
+    {
+      "slug": "hafsa-kazi",
+      "name": "Dr. Hafsa I. Kazi",
+      "qualifications": [
+        "B.D.S."
+      ],
+      "title": "Dental Surgeon",
+      "specialities": [
+        "dental"
+      ],
+      "focus": [
+        "Dentistry"
+      ],
+      "background": [],
+      "role": null,
+      "photo": null,
+      "bookingMode": "online",
+      "sessions": [
+        {
+          "weekday": 1,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 2,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 3,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 4,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 5,
+          "start": "15:00",
+          "end": "21:00"
+        },
+        {
+          "weekday": 6,
+          "start": "15:00",
+          "end": "21:00"
+        }
+      ]
+    }
+  ]
+}

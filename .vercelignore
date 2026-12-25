@@ -1,0 +1,7 @@
+# Used when deploying from this folder with the Vercel CLI.
+.env*
+coverage
+test-results
+playwright-report
+tests
+e2e

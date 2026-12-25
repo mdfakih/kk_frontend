@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Colour: the logo's amber and charcoal lead. Red is kept for emergencies only. ---------- */
+:root {
+  color-scheme: light;
+  --font-anek: var(--font-anek-latin);
+  --ground: #ffffff;
+  --panel: #f5f4f2;
+  --ink: #2b2a29;
+  --soft: #625f5b;
+  --line: #dedbd6;
+  --amber: #f2a636;
+  --amber-press: #e39420;
+  --amber-ink: #8f5400; /* amber dark enough to read as text on white */
+  --go: #1b7446;
+  --go-wash: #e4f2ea;
+  --alert: #c22c1f;
+  --alert-wash: #fbe9e7;
+  --coal: #2b2a29;
+  --on-coal: #ffffff;
+  --on-coal-soft: #c9c5bf;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #1b1a19;
+  --panel: #262523;
+  --ink: #f6f3ee;
+  --soft: #b8b3ab;
+  --line: #3d3b38;
+  --amber-ink: #f5b95c;
+  --go: #6fd09a;
+  --go-wash: #1d3327;
+  --alert: #ff8373;
+  --alert-wash: #40201c;
+  --coal: #0f0e0e;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-amber: var(--amber);
+  --color-amber-press: var(--amber-press);
+  --color-amber-ink: var(--amber-ink);
+  --color-go: var(--go);
+  --color-go-wash: var(--go-wash);
+  --color-alert: var(--alert);
+  --color-alert-wash: var(--alert-wash);
+  --color-coal: var(--coal);
+  --color-on-coal: var(--on-coal);
+  --color-on-coal-soft: var(--on-coal-soft);
+  --font-display: var(--font-anek), 'Trebuchet MS', sans-serif;
+  --font-body: var(--font-mukta), system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-amber :focus-visible {
+    outline-color: #2b2a29;
+  }
+  ::selection {
+    background: var(--amber);
+    color: #2b2a29;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  .band {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+  .t-hero {
+    font-size: clamp(3.1rem, 8.2vw, 7.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-weight: 750;
+  }
+  .t-1 {
+    font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.024em;
+  }
+  .t-2 {
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+  }
+  .t-3 {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    line-height: 1.15;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+    max-width: 38em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.15;
+    text-align: center;
+    transition:
+      transform 0.18s var(--ease-out),
+      background-color 0.18s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-amber {
+    background: var(--amber);
+    color: #2b2a29;
+  }
+  .btn-amber:hover:not(:disabled) {
+    background: var(--amber-press);
+  }
+  .btn-coal {
+    background: #2b2a29;
+    color: #fff;
+  }
+  .btn-coal:hover:not(:disabled) {
+    background: #000;
+  }
+  .btn-line {
+    border: 1.5px solid currentColor;
+  }
+  .btn-line:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .btn-alert {
+    background: #c22c1f;
+    color: #fff;
+  }
+  .btn-alert:hover {
+    background: #a32318;
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    font-size: 1rem;
+  }
+
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 38%, var(--ground));
+    border-radius: 6px;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 1.0625rem;
+  }
+  .field:hover {
+    border-color: var(--ink);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--alert);
+  }
+
+  /* The selvedge: finished edge of a woven cloth, used where an amber field meets the page. */
+  .selvedge {
+    height: 14px;
+    background:
+      repeating-linear-gradient(90deg, #2b2a29 0 7px, transparent 7px 14px) 0 0 / 100% 7px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 7px, #2b2a29 7px 14px) 0 100% / 100% 7px no-repeat,
+      var(--amber);
+  }
+}
+
+/* ---------- Motion ----------
+   Scroll effects use native scroll timelines and animate transform, opacity and clip only, so they
+   run off the main thread. Browsers without support, and visitors who prefer less motion, get the
+   finished state straight away. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+    .grow-x {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 38%;
+    }
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.32s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pop {
+    animation: pop 0.35s var(--ease-out) both;
+  }
+  .pulse-dot {
+    animation: pulse-dot 1.8s ease-in-out infinite;
+  }
+  .ecg-run {
+    animation: ecg-run 7s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@keyframes pulse-dot {
+  50% {
+    transform: scale(1.5);
+    opacity: 0.45;
+  }
+}
+@keyframes ecg-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* A PrintSheet replaces the whole page on paper, always in the light colours. */
+.print-sheet {
+  display: none;
+}
+.print-exact {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+@media print {
+  .no-print,
+  [data-print-sheet] body > :not(.print-sheet) {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block;
+    color-scheme: light;
+    color: #2b2a29;
+  }
+  [data-print-sheet],
+  [data-print-sheet] body {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .weave-in {
+    transform-origin: left;
+    animation: grow-x 0.5s var(--ease-out) both;
+  }
+}

@@ -1,0 +1,155 @@
+/* Default: a finished, static composition. The scroll version is layered on where it is supported. */
+.track {
+  position: relative;
+  background: var(--ground);
+}
+.stage {
+  position: relative;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+.dusk {
+  display: none;
+}
+.titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+}
+.frame {
+  position: relative;
+  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+  aspect-ratio: 11 / 6;
+  overflow: hidden;
+  border-radius: 6px;
+}
+/* The curtain and the picture inside it move in opposite directions, so the night photo stays still
+   while its edge sweeps across. Transforms only: no repaint while scrolling. */
+.curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translate3d(50%, 0, 0);
+  box-shadow: -3px 0 0 #f2a636;
+}
+.curtainInner {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-50%, 0, 0);
+}
+.caption {
+  margin-top: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track {
+      height: 230vh;
+      view-timeline: --day block;
+    }
+    .stage {
+      position: sticky;
+      top: 4.5rem;
+      height: calc(100svh - 4.5rem);
+      display: grid;
+      align-items: center;
+      padding-block: 1.5rem;
+      overflow: clip;
+    }
+    .frame {
+      width: min(100%, calc((100svh - 21rem) * 11 / 6));
+      min-width: min(100%, 20rem);
+    }
+    @media (min-width: 64rem) {
+      .body {
+        display: flex;
+        align-items: flex-end;
+        gap: 2rem;
+      }
+      .frame {
+        flex: none;
+        width: min(calc(100% - 18rem), calc((100svh - 16rem) * 11 / 6));
+      }
+      .caption {
+        margin: 0;
+      }
+    }
+    .dusk {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: #171615;
+      animation: fade-in linear both;
+      animation-timeline: --day;
+      animation-range: contain 20% contain 65%;
+    }
+    .titles {
+      display: grid;
+    }
+    .titles > * {
+      grid-area: 1 / 1;
+    }
+    .noon {
+      animation: noon-out linear both;
+      animation-timeline: --day;
+      animation-range: contain 32% contain 46%;
+    }
+    .midnight {
+      color: #fff;
+      animation: midnight-in linear both;
+      animation-timeline: --day;
+      animation-range: contain 42% contain 58%;
+    }
+    .caption {
+      color: #fff;
+      animation: fade-in linear both;
+      animation-timeline: --day;
+      animation-range: contain 55% contain 72%;
+    }
+    .curtain {
+      animation: curtain linear both;
+      animation-timeline: --day;
+      animation-range: contain 12% contain 72%;
+    }
+    .curtainInner {
+      animation: curtain-inner linear both;
+      animation-timeline: --day;
+      animation-range: contain 12% contain 72%;
+    }
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes noon-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5em);
+  }
+}
+@keyframes midnight-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+@keyframes curtain {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes curtain-inner {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
